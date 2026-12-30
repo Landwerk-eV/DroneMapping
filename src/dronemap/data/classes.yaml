@@ -1,0 +1,102 @@
+# Default LULC class scheme for RGB drone orthophotos + height model (nDSM).
+# It is deliberately SMALL: every class must be separable by eye in a 3 cm orthophoto. Habitat
+# types (EUNIS level 2/3, Natura 2000 types) need botanical field knowledge and belong to a second,
+# field-based step. Replace or extend this file with --classes my_classes.yaml; keep `id` stable.
+#
+# clc    = nearest CORINE Land Cover level-3 code(s) (indicative)
+# eunis  = EUNIS 2021 habitat classification, level 1 (indicative; check EUNIS crosswalk for your project)
+# Both crosswalks are a convenience for reporting. They are NOT a conversion rule.
+version: 1
+nodata_id: 0
+unknown_id: 99
+classes:
+  - id: 1
+    key: tree_canopy
+    name: Tree canopy
+    name_de: Baumkronen / Wald
+    color: "#1b5e20"
+    clc: "311, 312, 313"
+    eunis: "T"
+    description: Woody vegetation taller than about 3 m (forest, tree groups, hedgerow trees).
+    hint: Dark, coarse texture, high nDSM, crown shadows. Conifer vs broadleaf is not separated.
+  - id: 2
+    key: shrub_scrub
+    name: Shrub and scrub
+    name_de: Gebüsch / Strauch
+    color: "#8bc34a"
+    clc: "324"
+    eunis: "S"
+    description: Woody vegetation about 0.5-3 m tall (scrub, young trees, hedges, heath shrubs).
+    hint: Medium nDSM, rounded crowns, mixed with grass. Often confused with tall grassland and young trees.
+  - id: 3
+    key: grassland_herb
+    name: Grassland and herbaceous vegetation
+    name_de: Grünland / Staudenflur
+    color: "#cddc39"
+    clc: "231, 321"
+    eunis: "R"
+    description: Meadows, pastures, ruderal and tall-herb vegetation without woody layer.
+    hint: Smooth texture, low nDSM. Mown vs unmown is a seasonal property, not a class.
+  - id: 4
+    key: cropland
+    name: Cropland
+    name_de: Acker
+    color: "#ffb300"
+    clc: "211"
+    eunis: "V"
+    description: Arable fields in the survey year (crops, stubble, ploughed or fallow fields with crop rows).
+    hint: Regular rows, field-shaped geometry, tractor tracks.
+  - id: 5
+    key: wetland_veg
+    name: Wetland vegetation
+    name_de: Röhricht / Feuchtvegetation
+    color: "#00897b"
+    clc: "411, 412"
+    eunis: "Q"
+    description: Reed, sedge, rush and peatland vegetation on wet ground.
+    hint: Needs field knowledge or a wet-season image. Frequently confused with grassland.
+  - id: 6
+    key: water
+    name: Open water
+    name_de: Gewässer
+    color: "#1e88e5"
+    clc: "511, 512"
+    eunis: "C"
+    description: Standing and flowing open water (ponds, lakes, ditches wider than the minimum mapping unit).
+    hint: "Photogrammetry fails on water, so expect holes and mis-registered patches. Digitise or mask water manually if needed."
+  - id: 7
+    key: bare_soil
+    name: Bare ground
+    name_de: Offenboden / Kies / Fels
+    color: "#a1887f"
+    clc: "331, 332, 333"
+    eunis: "U"
+    description: Exposed soil, sand, gravel, rock and sparsely vegetated ground (less than about 10 % cover).
+    hint: Bright, smooth, no vegetation signal (low ExG).
+  - id: 8
+    key: built_up
+    name: Buildings and structures
+    name_de: Gebäude / Bauwerke
+    color: "#d32f2f"
+    clc: "111, 112, 121"
+    eunis: "J"
+    description: Roofed buildings and other solid structures.
+    hint: High nDSM with flat, straight-edged planes.
+  - id: 9
+    key: paved
+    name: Sealed and paved surfaces
+    name_de: Versiegelte Flächen / Wege
+    color: "#757575"
+    clc: "122"
+    eunis: "J"
+    description: Asphalt, concrete, paving, compacted tracks and yards.
+    hint: Grey, smooth, linear, low nDSM.
+  - id: 99
+    key: unknown
+    name: Unknown / needs review
+    name_de: Unbekannt
+    color: "#ff00ff"
+    clc: ""
+    eunis: ""
+    description: Segments the classifier could not decide on and areas not covered by a class.
+    hint: Never leave class 99 in a final product.

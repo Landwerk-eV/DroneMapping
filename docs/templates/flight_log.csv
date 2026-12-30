@@ -1,0 +1,1 @@
+date,site,block,pilot,aircraft,firmware,dji_fly_version,battery_no,takeoff_time,takeoff_battery_pct,landing_time,landing_battery_pct,height_agl_m,speed_ms,interval_s,overlap_front_pct,overlap_side_pct,shutter,iso,white_balance,wind_ms,wind_dir,sky,first_photo,last_photo,n_photos,problems,decision_after_check

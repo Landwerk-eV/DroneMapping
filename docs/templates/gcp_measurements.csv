@@ -1,0 +1,3 @@
+point_name,epsg,easting_or_x,northing_or_y,height,height_system,method,accuracy_cm,marker_type,used_as,photo_file,observer,notes
+GCP01,25832,,,,DHHN2016,RTK,2,chequerboard 40 cm,gcp,,,
+CP01,25832,,,,DHHN2016,RTK,2,chequerboard 40 cm,checkpoint,,,

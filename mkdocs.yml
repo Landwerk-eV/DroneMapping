@@ -1,0 +1,140 @@
+site_name: DroneMapping Cookbook
+site_description: Open-source drone-mapping workflow (DJI Mini 5 Pro + DJI RC 2) from field preparation to land use / land cover vector geodata with human-in-the-loop classification.
+site_url: https://landwerk-ev.github.io/DroneMapping/
+repo_url: https://github.com/Landwerk-eV/DroneMapping
+repo_name: Landwerk-eV/DroneMapping
+edit_uri: edit/main/docs/
+copyright: Landwerk e.V. - documentation licence to be decided (see Development / Roadmap)
+
+extra_css:
+  - stylesheets/extra.css
+
+# MkDocs always excludes a top-level templates/ folder; ours holds the checklists and forms pages, so re-include it.
+exclude_docs: |
+  !/templates/
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Workflow:
+      - Overview: workflow/overview.md
+      - Scope and assumptions: workflow/scope.md
+  - Cookbook:
+      - How to use the cookbook: cookbook/index.md
+      - "A. Prepare (office, before the trip)":
+          - "A1 Brief and class scheme": cookbook/prepare/01-brief.md
+          - "A2 Legal check (Germany / EU)": cookbook/prepare/02-legal.md
+          - "A3 Equipment": cookbook/prepare/03-equipment.md
+          - "A4 Site and timing": cookbook/prepare/04-site-and-timing.md
+          - "A5 Flight design": cookbook/prepare/05-flight-design.md
+          - "A6 Dronelink mission": cookbook/prepare/06-dronelink-mission.md
+          - "A7 Ground control points": cookbook/prepare/07-gcps.md
+      - "B. Field (flying and data collection)":
+          - "B1 Packing": cookbook/field/01-packing.md
+          - "B2 Camera settings": cookbook/field/02-camera-settings.md
+          - "B3 On-site routine": cookbook/field/03-on-site.md
+          - "B4 Post-flight checks": cookbook/field/04-post-flight.md
+          - "B5 Reference data and data handling": cookbook/field/05-reference-data.md
+      - "C. Office (processing and classification)":
+          - "C1 Ingest and photo QA": cookbook/office/01-ingest-qa.md
+          - "C2 Photogrammetry": cookbook/office/02-photogrammetry.md
+          - "C3 Check the products": cookbook/office/03-check-products.md
+          - "C4 Training data": cookbook/office/04-training-data.md
+          - "C5 Automatic classification": cookbook/office/05-auto-classify.md
+          - "C6 Human review": cookbook/office/06-human-review.md
+          - "C7 Accuracy validation": cookbook/office/07-validation.md
+          - "C8 Finalise and deliver": cookbook/office/08-deliver.md
+  - Templates:
+      - Checklists: templates/checklists.md
+      - Forms and CSV files: templates/forms.md
+  - Reference:
+      - Class scheme: reference/class-scheme.md
+      - Camera, GSD and flight maths: reference/camera-and-gsd.md
+      - ODM / WebODM options: reference/odm-options.md
+      - Data model: reference/data-model.md
+      - Command line (dronemap): reference/cli.md
+      - Troubleshooting: reference/troubleshooting.md
+      - Glossary: reference/glossary.md
+      - Resources and links: reference/resources.md
+  - Development:
+      - Development process: development/process.md
+      - Decisions (ADRs):
+          - development/adr/index.md
+          - "0001 Documentation with MkDocs": development/adr/0001-mkdocs.md
+          - "0002 Dronelink onboard missions": development/adr/0002-dronelink-onboard.md
+          - "0003 Engine-agnostic photogrammetry": development/adr/0003-odm-odx-agnostic.md
+          - "0004 OBIA + Random Forest + GeoPackage": development/adr/0004-obia-rf-gpkg.md
+          - "0005 Small class scheme and MMU": development/adr/0005-class-scheme.md
+          - "0006 Accuracy and GCP strategy": development/adr/0006-accuracy-and-gcps.md
+      - Research log: development/research-log.md
+      - Validation status: development/validation-status.md
+      - Toolkit and tests: development/toolkit.md
+      - Roadmap: development/roadmap.md
+      - Contributing: development/contributing.md
+      - Changelog: development/changelog.md
